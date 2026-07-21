@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Connexion Rédaction')}"></head>
+<body>
+
+  <div th:replace="~{layout :: header}"></div>
+
+  <main class="container" style="margin-top: var(--space-5);">
+    <div class="reading-container">
+      <div class="form-panel">
+        <h2>ACCÈS RÉDACTION & ADMINISTRATION</h2>
+        <p style="font-size: 0.85rem; color: var(--rn-gray); margin-bottom: var(--space-4);">
+          Veuillez saisir vos identifiants pour accéder aux outils de rédaction et d'administration.
+        </p>
+
+        <div th:if="${param.error}" style="background-color: rgba(208, 2, 27, 0.1); border: 1px solid var(--rn-red); color: var(--rn-red); padding: var(--space-2) var(--space-3); font-size: 0.85rem; margin-bottom: var(--space-3); border-radius: var(--radius);">
+          Identifiant ou mot de passe incorrect.
+        </div>
+
+        <div th:if="${param.logout}" style="background-color: var(--rn-offwhite); border: 1px solid var(--rn-gray-light); color: var(--rn-black); padding: var(--space-2) var(--space-3); font-size: 0.85rem; margin-bottom: var(--space-3); border-radius: var(--radius);">
+          Vous avez été déconnecté avec succès.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+          <div class="form-group">
+            <label for="username" class="form-label">Identifiant (Login)</label>
+            <input type="text" id="username" name="username" class="form-input" required placeholder="ex: admin ou editeur">
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Mot de passe</label>
+            <input type="password" id="password" name="password" class="form-input" required placeholder="••••••••">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">SE CONNECTER</button>
+        </form>
+
+        <div style="margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rn-gray-light); font-size: 0.8rem; color: var(--rn-gray);">
+          Comptes de démonstration :<br>
+          • Admin : <code>admin</code> / <code>admin123</code><br>
+          • Éditeur : <code>editeur</code> / <code>editeur123</code>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>

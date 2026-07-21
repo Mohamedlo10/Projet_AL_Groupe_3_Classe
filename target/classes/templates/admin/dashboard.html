@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Espace Administration')}"></head>
+<body>
+
+  <div th:replace="~{layout :: header}"></div>
+
+  <main class="container" style="margin-top: var(--space-4);">
+    <div th:replace="~{layout :: admin-subnav('dashboard')}"></div>
+
+    <div class="admin-header">
+      <h2>ESPACE ADMINISTRATION CENTRALISÉ</h2>
+      <span class="badge-role badge-admin">ADMINISTRATEUR SYSTÈME</span>
+    </div>
+
+    <!-- Hub des 3 cartes d'administration -->
+    <div class="dashboard-grid">
+      <!-- Carte Articles & Rubriques -->
+      <div class="dashboard-card">
+        <div class="card-number" th:text="${totalArticles}">0</div>
+        <h3>Articles & Rubriques</h3>
+        <p>Gérer la rédaction, créer de nouveaux articles et ajouter des rubriques thématiques.</p>
+        <a th:href="@{/editeur/articles}" class="btn btn-primary">GÉRER LES ARTICLES →</a>
+      </div>
+
+      <!-- Carte Gestion Utilisateurs -->
+      <div class="dashboard-card">
+        <div class="card-number" th:text="${totalUsers}">0</div>
+        <h3>Gestion des Utilisateurs</h3>
+        <p>Créer des comptes administrateurs et éditeurs, modifier les identifiants et rôles d'accès.</p>
+        <a th:href="@{/admin/utilisateurs}" class="btn btn-primary">GÉRER LES UTILISATEURS →</a>
+      </div>
+
+      <!-- Carte Jetons Web Services SOAP -->
+      <div class="dashboard-card">
+        <div class="card-number" th:text="${totalTokens}">0</div>
+        <h3>Jetons Web Services (SOAP)</h3>
+        <p>Générer des jetons d'accès UUID pour le client Java et révoquer les clés de sécurité.</p>
+        <a th:href="@{/admin/tokens}" class="btn btn-primary">GÉRER LES JETONS SOAP →</a>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>

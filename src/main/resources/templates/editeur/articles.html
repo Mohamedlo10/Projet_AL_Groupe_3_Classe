@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Gestion Rédaction')}"></head>
+<body>
+
+  <div th:replace="~{layout :: header}"></div>
+
+  <main class="container" style="margin-top: var(--space-4);">
+    <div sec:authorize="hasRole('ADMIN')" th:replace="~{layout :: admin-subnav('articles')}"></div>
+
+    <div class="admin-header">
+      <h2>GESTION DE LA RÉDACTION & ARTICLES</h2>
+      <span class="badge-role badge-editeur">ESPACE RÉDACTION</span>
+    </div>
+
+    <!-- Formulaire d'ajout d'article -->
+    <div class="form-panel">
+      <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: var(--space-3);">
+        RÉDIGER ET PUBLIER UN NOUVEL ARTICLE
+      </h3>
+      <form th:action="@{/editeur/articles/sauvegarder}" method="post">
+        <div class="form-group">
+          <label for="titre" class="form-label">Titre de l'article</label>
+          <input type="text" id="titre" name="titre" class="form-input" required placeholder="Entrez le titre de la dépêche...">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
+          <div class="form-group">
+            <label for="categorieId" class="form-label">Rubrique / Catégorie</label>
+            <select id="categorieId" name="categorieId" class="form-select" required>
+              <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.libelle}">Sport</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contenu" class="form-label">Contenu intégral de l'article</label>
+          <textarea id="contenu" name="contenu" class="form-textarea" required placeholder="Saisissez le texte de l'article..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">PUBLIER L'ARTICLE</button>
+      </form>
+    </div>
+
+    <!-- Formulaire rapide d'ajout de catégorie -->
+    <div class="form-panel">
+      <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: var(--space-2);">
+        AJOUTER UNE NOUVELLE RUBRIQUE
+      </h3>
+      <form th:action="@{/editeur/categories/sauvegarder}" method="post" style="display: flex; gap: var(--space-3);">
+        <input type="text" name="libelle" class="form-input" placeholder="Nom de la rubrique (ex: Culture, Économie...)" required style="flex: 1;">
+        <button type="submit" class="btn btn-outline">AJOUTER RUBRIQUE</button>
+      </form>
+    </div>
+
+    <!-- Liste des articles publiés -->
+    <h2 style="margin-top: var(--space-5);">ARTICLES PUBLIÉS EN BASE</h2>
+    <table class="table-editorial">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>DATE</th>
+          <th>RUBRIQUE</th>
+          <th>TITRE</th>
+          <th>AUTEUR</th>
+          <th>ACTION</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="a : ${articles}">
+          <td class="mono" th:text="${a.id}">1</td>
+          <td class="mono" th:text="${#temporals.format(a.dateCreation, 'dd·MM·yyyy HH:mm')}">21·07·2026</td>
+          <td><span class="cat" th:text="${a.categorie != null ? a.categorie.libelle : 'N/A'}">Sport</span></td>
+          <td style="font-weight: 700; font-family: var(--font-display);">
+            <a th:href="@{/articles/{id}(id=${a.id})}" th:text="${a.titre}">Titre article</a>
+          </td>
+          <td th:text="${a.auteur != null ? a.auteur.prenom + ' ' + a.auteur.nom : 'Inconnu'}">Admin</td>
+          <td>
+            <form th:action="@{/editeur/articles/{id}/supprimer(id=${a.id})}" method="post" onsubmit="return confirm('Confirmer la suppression de cet article ?');">
+              <button type="submit" class="btn btn-danger" style="padding: 4px 10px; font-size: 0.75rem;">SUPPRIMER</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>

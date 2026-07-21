@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Gestion Utilisateurs')}"></head>
+<body>
+
+  <div th:replace="~{layout :: header}"></div>
+
+  <main class="container" style="margin-top: var(--space-4);">
+    <div th:replace="~{layout :: admin-subnav('utilisateurs')}"></div>
+
+    <div class="admin-header">
+      <h2>ADMINISTRATION DES UTILISATEURS</h2>
+      <span class="badge-role badge-admin">ADMINISTRATION CENTRALISÉE</span>
+    </div>
+
+    <!-- Formulaire d'ajout d'utilisateur -->
+    <div class="form-panel">
+      <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: var(--space-3);">
+        AJOUTER UN NOUVEL UTILISATEUR OU COMPTE RÉDACTEUR
+      </h3>
+      <form th:action="@{/admin/utilisateurs/sauvegarder}" method="post">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
+          <div class="form-group">
+            <label for="prenom" class="form-label">Prénom</label>
+            <input type="text" id="prenom" name="prenom" class="form-input" required placeholder="Prénom">
+          </div>
+          <div class="form-group">
+            <label for="nom" class="form-label">Nom</label>
+            <input type="text" id="nom" name="nom" class="form-input" required placeholder="Nom">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3);">
+          <div class="form-group">
+            <label for="login" class="form-label">Identifiant (Login)</label>
+            <input type="text" id="login" name="login" class="form-input" required placeholder="ex: j.dupont">
+          </div>
+          <div class="form-group">
+            <label for="motDePasse" class="form-label">Mot de passe</label>
+            <input type="password" id="motDePasse" name="motDePasse" class="form-input" required placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label for="role" class="form-label">Rôle attribué</label>
+            <select id="role" name="role" class="form-select" required>
+              <option value="EDITEUR">ÉDITEUR (Rédaction)</option>
+              <option value="ADMIN">ADMIN (Administrateur)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">ENREGISTRER L'UTILISATEUR</button>
+      </form>
+    </div>
+
+    <!-- Table des utilisateurs -->
+    <h2>UTILISATEURS ENREGISTRÉS</h2>
+    <table class="table-editorial">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>NOM & PRÉNOM</th>
+          <th>LOGIN</th>
+          <th>RÔLE</th>
+          <th>ACTION</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="u : ${utilisateurs}">
+          <td class="mono" th:text="${u.id}">1</td>
+          <td style="font-weight: 700;" th:text="${u.prenom + ' ' + u.nom}">Admin Super</td>
+          <td class="mono" th:text="${u.login}">admin</td>
+          <td>
+            <span th:if="${u.role.name() == 'ADMIN'}" class="badge-role badge-admin">ADMIN</span>
+            <span th:if="${u.role.name() == 'EDITEUR'}" class="badge-role badge-editeur">ÉDITEUR</span>
+          </td>
+          <td>
+            <form th:action="@{/admin/utilisateurs/{id}/supprimer(id=${u.id})}" method="post" onsubmit="return confirm('Confirmer la suppression de cet utilisateur ?');">
+              <button type="submit" class="btn btn-danger" style="padding: 4px 10px; font-size: 0.75rem;">SUPPRIMER</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>

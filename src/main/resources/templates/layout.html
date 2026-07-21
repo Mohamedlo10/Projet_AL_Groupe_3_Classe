@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title != null ? title + ' — THE REAL NEWS' : 'THE REAL NEWS NETWORK'}">THE REAL NEWS</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+  <!-- Fragment Header Masthead & Navigation -->
+  <div th:fragment="header">
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <div>
+          <a th:href="@{/}" class="brand-logo">THE REAL NEWS <span>NETWORK</span></a>
+          <div style="font-size: 0.72rem; color: var(--rn-gray-light); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; margin-top: 2px;">
+            RÉALISÉ PAR ADAMA SIDIBÉ, MOHAMED LO ET EL HADJ IBRAHIMA NIASS NDIAYE
+          </div>
+        </div>
+        <div class="user-status-bar">
+          <span sec:authorize="isAnonymous()">
+            <a th:href="@{/login}">SE CONNECTER</a>
+          </span>
+          <span sec:authorize="isAuthenticated()" style="display: flex; align-items: center; gap: var(--space-3);">
+            <span class="user-greeting" style="color: var(--rn-gray-light); font-weight: 600;">
+              CONNECTÉ : <span sec:authentication="name" style="color: var(--rn-white); font-weight: 700;"></span>
+            </span>
+            <span sec:authorize="hasAnyAuthority('ROLE_ADMIN', 'ADMIN')">
+              <a th:href="@{/admin}" class="nav-admin-btn">ESPACE ADMINISTRATION</a>
+            </span>
+            <span sec:authorize="hasAnyAuthority('ROLE_EDITEUR', 'EDITEUR') and !hasAnyAuthority('ROLE_ADMIN', 'ADMIN')">
+              <a th:href="@{/editeur/articles}" class="nav-admin-btn">ESPACE RÉDACTION</a>
+            </span>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+              <button type="submit" class="nav-logout-btn">DÉCONNEXION</button>
+            </form>
+          </span>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Fragment Sub-Nav Onglets Administration pour les pages Admin -->
+  <nav th:fragment="admin-subnav(activeTab)" class="admin-subnav container">
+    <ul class="admin-tabs">
+      <li class="admin-tab-item" th:classappend="${activeTab == 'dashboard' ? 'active' : ''}">
+        <a th:href="@{/admin}">TABLEAU DE BORD</a>
+      </li>
+      <li class="admin-tab-item" th:classappend="${activeTab == 'articles' ? 'active' : ''}">
+        <a th:href="@{/editeur/articles}">ARTICLES & RUBRIQUES</a>
+      </li>
+      <li class="admin-tab-item" th:classappend="${activeTab == 'utilisateurs' ? 'active' : ''}">
+        <a th:href="@{/admin/utilisateurs}">GESTION UTILISATEURS</a>
+      </li>
+      <li class="admin-tab-item" th:classappend="${activeTab == 'tokens' ? 'active' : ''}">
+        <a th:href="@{/admin/tokens}">JETONS SOAP API</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Fragment Footer -->
+  <footer th:fragment="footer" class="site-footer">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+      <div>© 2026 THE REAL NEWS NETWORK — Service de Presse & Web Services (SOAP / REST API)</div>
+      <div style="text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.8rem;">
+        RÉALISÉ PAR <strong style="color: var(--rn-white);">ADAMA SIDIBÉ</strong>, <strong style="color: var(--rn-white);">MOHAMED LO</strong> ET <strong style="color: var(--rn-white);">EL HADJ IBRAHIMA NIASS NDIAYE</strong> · MGLSI
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

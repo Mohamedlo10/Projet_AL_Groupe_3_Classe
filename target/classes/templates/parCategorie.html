@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${'Rubrique ' + selectedCategorie.libelle})}"></head>
+<body>
+
+  <div th:replace="~{layout :: header}"></div>
+
+  <main class="container" style="margin-top: var(--space-4);">
+    <nav class="rubriques-nav" th:if="${categories != null}">
+      <ul class="rubriques-list">
+        <li class="rubrique-item">
+          <a th:href="@{/}">TOUTES LES RUBRIQUES</a>
+        </li>
+        <li class="rubrique-item" th:each="c : ${categories}" th:classappend="${selectedCategorie != null && selectedCategorie.id == c.id ? 'active' : ''}">
+          <a th:href="@{/categories/{id}(id=${c.id})}" th:text="${#strings.toUpperCase(c.libelle)}">SPORT</a>
+        </li>
+      </ul>
+    </nav>
+
+    <h2>RUBRIQUE : <span th:text="${#strings.toUpperCase(selectedCategorie.libelle)}" style="color: var(--rn-red);">SPORT</span></h2>
+
+    <div th:if="${#lists.isEmpty(articles)}" style="padding: var(--space-5) 0; color: var(--rn-gray);">
+      Aucun article publié dans cette rubrique pour le moment.
+    </div>
+
+    <div th:if="${not #lists.isEmpty(articles)}" class="cards">
+      <div th:each="a : ${articles}" class="card">
+        <div class="body">
+          <span class="cat" th:text="${selectedCategorie.libelle}">RUBRIQUE</span>
+          <h3>
+            <a th:href="@{/articles/{id}(id=${a.id})}" th:text="${a.titre}">Titre de l'article</a>
+          </h3>
+          <p style="font-size: 0.9rem; color: var(--rn-charcoal); margin: var(--space-2) 0;" th:text="${#strings.abbreviate(a.contenu, 140)}">Aperçu du contenu...</p>
+          <div class="byline">
+            par <span th:text="${a.auteur != null ? a.auteur.prenom + ' ' + a.auteur.nom : 'La Rédaction'}">Auteur</span> — <span th:text="${#temporals.format(a.dateCreation, 'dd MMMM yyyy')}">21 juillet 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{layout :: footer}"></div>
+
+</body>
+</html>

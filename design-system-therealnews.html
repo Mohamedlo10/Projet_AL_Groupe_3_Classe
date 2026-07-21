@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Design System — inspiré de The Real News Network</title>
+<style>
+  :root{
+    --rn-red: #d0021b;
+    --rn-red-dark: #a30016;
+    --rn-black: #111111;
+    --rn-charcoal: #2b2b2b;
+    --rn-white: #ffffff;
+    --rn-offwhite: #f7f7f5;
+    --rn-gray: #6b6b6b;
+    --rn-gray-light: #e2e2e0;
+
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Courier New', monospace;
+
+    --space-1: 4px; --space-2: 8px; --space-3: 16px;
+    --space-4: 24px; --space-5: 32px; --space-6: 48px; --space-7: 64px;
+
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--font-body);color:var(--rn-black);background:var(--rn-white);line-height:1.5;}
+  section{padding:var(--space-6) var(--space-5);border-bottom:1px solid var(--rn-gray-light);}
+  h1{font-family:var(--font-display);font-size:2.4rem;margin:0 0 var(--space-2);}
+  h2{font-family:var(--font-display);font-size:1.4rem;text-transform:uppercase;letter-spacing:.03em;border-bottom:3px solid var(--rn-black);padding-bottom:var(--space-2);margin-bottom:var(--space-4);}
+  .note{color:var(--rn-gray);font-size:.85rem;max-width:640px;}
+  .swatches{display:flex;flex-wrap:wrap;gap:var(--space-3);}
+  .swatch{width:140px;}
+  .swatch .box{height:80px;border-radius:var(--radius);border:1px solid var(--rn-gray-light);}
+  .swatch .label{font-family:var(--font-mono);font-size:.75rem;margin-top:var(--space-2);}
+  .type-row{margin-bottom:var(--space-4);}
+  .eyebrow{display:inline-block;background:var(--rn-red);color:var(--rn-white);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:var(--radius);font-family:var(--font-body);font-weight:600;}
+  .headline{font-family:var(--font-display);font-weight:700;font-size:1.6rem;margin:var(--space-2) 0;line-height:1.2;}
+  .byline{font-size:.85rem;color:var(--rn-gray);}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4);}
+  .card{border:1px solid var(--rn-gray-light);}
+  .card .thumb{aspect-ratio:4/3;background:linear-gradient(135deg,var(--rn-gray-light),var(--rn-offwhite));}
+  .card .body{padding:var(--space-3);}
+  .card .cat{color:var(--rn-red);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;}
+  .card h3{font-family:var(--font-display);font-size:1.05rem;margin:var(--space-2) 0;}
+  .btn{display:inline-block;padding:10px 22px;font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.04em;border-radius:var(--radius);border:2px solid var(--rn-black);cursor:pointer;}
+  .btn-primary{background:var(--rn-red);color:var(--rn-white);border-color:var(--rn-red);}
+  .btn-outline{background:transparent;color:var(--rn-black);}
+  nav.demo{display:flex;align-items:center;justify-content:space-between;background:var(--rn-black);color:var(--rn-white);padding:var(--space-3) var(--space-4);}
+  nav.demo .links{display:flex;gap:var(--space-4);font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;}
+  .tag{display:inline-block;background:var(--rn-offwhite);border:1px solid var(--rn-gray-light);padding:2px 10px;font-size:.75rem;border-radius:12px;margin-right:var(--space-2);}
+  code{background:var(--rn-offwhite);padding:2px 6px;border-radius:3px;font-family:var(--font-mono);}
+  table{border-collapse:collapse;width:100%;font-size:.85rem;}
+  td,th{border:1px solid var(--rn-gray-light);padding:var(--space-2) var(--space-3);text-align:left;}
+</style>
+</head>
+<body>
+
+<section style="background:var(--rn-black);color:var(--rn-white);">
+  <h1 style="color:var(--rn-white)">Système de design — inspiré de The Real News Network</h1>
+  <p class="note" style="color:#ccc">Reconstruit à partir de la structure de la page (header, cartes d'articles, footer, navigation), du logo "duochrome" rouge/noir et des conventions du thème Newspack. Les valeurs exactes (hex, polices) sont des approximations éditoriales — à affiner avec le CSS réel si besoin de fidélité pixel-perfect.</p>
+</section>
+
+<section>
+  <h2>Couleurs</h2>
+  <div class="swatches">
+    <div class="swatch"><div class="box" style="background:var(--rn-red)"></div><div class="label">--rn-red<br>#d0021b</div></div>
+    <div class="swatch"><div class="box" style="background:var(--rn-red-dark)"></div><div class="label">--rn-red-dark<br>#a30016</div></div>
+    <div class="swatch"><div class="box" style="background:var(--rn-black)"></div><div class="label">--rn-black<br>#111111</div></div>
+    <div class="swatch"><div class="box" style="background:var(--rn-charcoal)"></div><div class="label">--rn-charcoal<br>#2b2b2b</div></div>
+    <div class="swatch"><div class="box" style="background:var(--rn-offwhite)"></div><div class="label">--rn-offwhite<br>#f7f7f5</div></div>
+    <div class="swatch"><div class="box" style="background:var(--rn-gray-light)"></div><div class="label">--rn-gray-light<br>#e2e2e0</div></div>
+  </div>
+  <p class="note">Le rouge sert d'accent d'action et de marquage éditorial (catégories, boutons, liens actifs). Le noir domine le header/footer. Le blanc cassé structure le fond de page — pas de blanc pur pour rester "papier journal".</p>
+</section>
+
+<section>
+  <h2>Typographie</h2>
+  <div class="type-row">
+    <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;">Titre serif éditorial</div>
+    <p class="note">Display : <code>Georgia, 'Times New Roman', serif</code> — utilisé pour les titres d'articles et H1/H2, ton "presse écrite".</p>
+  </div>
+  <div class="type-row">
+    <div style="font-family:var(--font-body);font-size:1rem;">Texte courant en sans-serif, lisible sur mobile comme sur desktop, pour le corps d'article, la nav et les métadonnées.</div>
+    <p class="note">Body : <code>-apple-system, 'Helvetica Neue', Arial, sans-serif</code>.</p>
+  </div>
+  <table>
+    <tr><th>Rôle</th><th>Taille</th><th>Poids</th></tr>
+    <tr><td>H1 (titre de page)</td><td>2.4rem</td><td>700</td></tr>
+    <tr><td>H2 (section)</td><td>1.4rem</td><td>700, uppercase</td></tr>
+    <tr><td>Titre d'article (carte)</td><td>1.05–1.6rem</td><td>700</td></tr>
+    <tr><td>Eyebrow / catégorie</td><td>0.7rem</td><td>700, uppercase, tracking large</td></tr>
+    <tr><td>Corps</td><td>1rem</td><td>400</td></tr>
+    <tr><td>Métadonnées (auteur/date)</td><td>0.85rem</td><td>400, gris</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Navigation</h2>
+  <nav class="demo">
+    <strong>THE REAL NEWS</strong>
+    <div class="links"><span>Watch</span><span>Shows</span><span>About</span><span>Search</span></div>
+  </nav>
+  <p class="note">Nav fond noir plein, texte blanc majuscule, espacement large entre les liens. Logo à gauche, actions utilitaires (recherche, dons) à droite.</p>
+</section>
+
+<section>
+  <h2>Composants — carte d'article</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="thumb"></div>
+      <div class="body">
+        <span class="cat">Politique internationale</span>
+        <h3>Titre de l'article en serif, deux lignes maximum</h3>
+        <div class="byline">par Auteur — 20 juillet 2026</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb"></div>
+      <div class="body">
+        <span class="cat">Crise climatique</span>
+        <h3>Un autre exemple de titre d'article</h3>
+        <div class="byline">par Auteur — 17 juillet 2026</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb"></div>
+      <div class="body">
+        <span class="cat">Travail & société</span>
+        <h3>Troisième exemple pour illustrer la grille</h3>
+        <div class="byline">par Auteur — 15 juillet 2026</div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Grille responsive (auto-fit, min 220px). Image en haut, catégorie en rouge au-dessus du titre, titre en serif, byline en petit gris en bas.</p>
+</section>
+
+<section>
+  <h2>Boutons & tags</h2>
+  <p>
+    <button class="btn btn-primary">Faire un don</button>
+    <button class="btn btn-outline">S'abonner</button>
+  </p>
+  <p><span class="tag">#Palestine</span><span class="tag">Working People</span><span class="tag">Prisons</span></p>
+  <p class="note">Boutons rectangulaires (radius minimal), majuscules, poids fort — jamais arrondis ni "pill", cohérent avec l'esprit "presse".</p>
+</section>
+
+<section style="border-bottom:none;">
+  <h2>Espacements & structure</h2>
+  <table>
+    <tr><th>Token</th><th>Valeur</th><th>Usage</th></tr>
+    <tr><td>--space-1</td><td>4px</td><td>micro-ajustements</td></tr>
+    <tr><td>--space-2</td><td>8px</td><td>entre label et titre</td></tr>
+    <tr><td>--space-3</td><td>16px</td><td>padding interne carte</td></tr>
+    <tr><td>--space-4</td><td>24px</td><td>gap entre cartes</td></tr>
+    <tr><td>--space-5</td><td>32px</td><td>padding section (horizontal)</td></tr>
+    <tr><td>--space-6</td><td>48px</td><td>padding section (vertical)</td></tr>
+    <tr><td>--space-7</td><td>64px</td><td>séparation grands blocs</td></tr>
+  </table>
+  <p class="note">Radius quasi nul partout (2px) — look "broadsheet", pas de coins arrondis marqués. Bordures fines gris clair (#e2e2e0) pour séparer les blocs plutôt que des ombres.</p>
+</section>
+
+</body>
+</html>
